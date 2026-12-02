@@ -1,0 +1,260 @@
+KOVEYN/
+│
+├── index.html   
+<div class="product-options">
+
+<h3>Size</h3>
+
+<div class="sizes">
+<button class="size-btn active">S</button>
+<button class="size-btn">M</button>
+<button class="size-btn">L</button>
+<button class="size-btn">XL</button>
+</div>
+
+<h3>Color</h3>
+
+<div class="colors">
+
+<div class="color active"
+data-color="Black"
+style="background:#000"></div>
+
+<div class="color"
+data-color="White"
+style="background:#fff; border:2px solid #ccc"></div>
+
+<div class="color"
+data-color="Navy"
+style="background:#23395d"></div>
+
+<div class="color"
+data-color="Burgundy"
+style="background:#6d0019"></div>
+
+</div>
+
+├── cart.html           
+├── checkout.html      
+│
+├── css/
+│   └── style.css
+│.sizes{
+display:flex;
+gap:12px;
+margin:15px 0 30px;
+}
+
+.size-btn{
+padding:12px 20px;
+background:#171717;
+border:1px solid #333;
+color:white;
+cursor:pointer;
+border-radius:10px;
+}
+
+.size-btn.active{
+background:#d4af37;
+color:black;
+}
+
+.colors{
+display:flex;
+gap:15px;
+margin:15px 0 35px;
+}
+
+.color{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+transition:.3s;
+}
+
+.color.active{
+transform:scale(1.2);
+box-shadow:0 0 20px #d4af37;
+}
+
+.cart-button{
+cursor:pointer;
+font-size:18px;
+}
+
+#cart-count{
+background:#d4af37;
+color:black;
+padding:3px 8px;
+border-radius:20px;
+margin-left:8px;
+font-weight:bold;
+}
+
+.cart-drawer{
+position:fixed;
+right:-420px;
+top:0;
+width:420px;
+height:100%;
+background:#111;
+z-index:9999;
+transition:.4s;
+display:flex;
+flex-direction:column;
+}
+
+.cart-drawer.open{
+right:0;
+}
+
+.cart-header{
+padding:25px;
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #333;
+}
+
+.cart-item{
+padding:20px;
+border-bottom:1px solid #222;
+}
+
+.cart-footer{
+margin-top:auto;
+padding:25px;
+}
+
+.checkout-btn{
+width:100%;
+padding:15px;
+background:#d4af37;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+├── js/
+│   └── store.js
+│<script>
+
+let selectedSize = "S";
+let selectedColor = "Black";
+
+const cart = [];
+
+document.querySelectorAll('.size-btn').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+document.querySelectorAll('.size-btn')
+.forEach(b=>b.classList.remove('active'));
+
+btn.classList.add('active');
+
+selectedSize = btn.innerText;
+
+});
+
+});
+
+document.querySelectorAll('.color').forEach(color=>{
+
+color.addEventListener('click',()=>{
+
+document.querySelectorAll('.color')
+.forEach(c=>c.classList.remove('active'));
+
+color.classList.add('active');
+
+selectedColor = color.dataset.color;
+
+});
+
+});
+
+function updateCart(){
+
+let html = '';
+let total = 0;
+
+cart.forEach(item=>{
+
+total += item.price;
+
+html += `
+<div class="cart-item">
+
+<h3>${item.name}</h3>
+
+<p>
+Size: ${item.size}
+</p>
+
+<p>
+Color: ${item.color}
+</p>
+
+<p>
+$${item.price}
+</p>
+
+</div>
+`;
+
+});
+
+document.getElementById('cartItems').innerHTML=html;
+
+document.getElementById('cartTotal').textContent=
+total.toFixed(2);
+
+document.getElementById('cart-count').textContent=
+cart.length;
+
+}
+
+document.getElementById('addToCart')
+.addEventListener('click',()=>{
+
+cart.push({
+
+name:'KOVEYN Luxury Boxer',
+
+price:39.99,
+
+size:selectedSize,
+
+color:selectedColor
+
+});
+
+updateCart();
+
+document.getElementById('cartDrawer')
+.classList.add('open');
+
+});
+
+document.querySelector('.cart-button')
+.addEventListener('click',()=>{
+
+document.getElementById('cartDrawer')
+.classList.add('open');
+
+});
+
+document.getElementById('closeCart')
+.addEventListener('click',()=>{
+
+document.getElementById('cartDrawer')
+.classList.remove('open');
+
+});
+
+</script>
+└── images/
+    ├── 1.webp
+    ├── 2.webp
+    ├── ...
+    └── 36.web
